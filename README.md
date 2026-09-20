@@ -4,7 +4,7 @@ A simple, interactive web tool that calculates exactly how long you have been al
 
 ## 🚀 Live Demo
 
-Check out the live demo: [https://www.xn--msiu-goa8b.vn/github/how-long-are-you-having-lived](https://www.xn--msiu-goa8b.vn/github/how-long-are-you-having-lived)
+Check out the live demo: [https://www.sieu.io.vn/github/how-long-are-you-having-lived](https://www.sieu.io.vn/github/how-long-are-you-having-lived)
 
 ## ✨ Features
 
