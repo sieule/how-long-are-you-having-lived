@@ -2,22 +2,46 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Bạn đã sống bao lâu rồi</title>
     <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-    <h1>Tính tổng thời gian bạn đã và đang sống</h1>
-    <p>Nhập ngày sinh của bạn:</p>
-    <input type="date" id="dob-date" max="9999-12-31">
-    <br>
-    <p>Nhập giờ sinh (không bắt buộc):</p>
-    <input type="time" id="dob-time">
-    <br>
-    <button onclick="calculateAge()">Tính</button>
-    <div id="result"></div>
+    <a href="/" class="home-btn" title="Home">
+        <span aria-hidden="true">🏠</span>
+        <span data-i18n="button_home">Về trang chủ</span>
+    </a>
+
+    <div class="lang-selector">
+        <label for="langSelect" data-i18n="lang_label">Ngôn ngữ</label>
+        <select id="langSelect">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+        </select>
+    </div>
+
+    <main class="container">
+        <h1 data-i18n="heading">Tính tổng thời gian bạn đã và đang sống</h1>
+
+        <div class="form-group">
+            <label for="dob-date" data-i18n="label_dob_date">Nhập ngày sinh của bạn:</label>
+            <input type="date" id="dob-date" max="9999-12-31">
+        </div>
+
+        <div class="form-group">
+            <label for="dob-time" data-i18n="label_dob_time">Nhập giờ sinh (không bắt buộc):</label>
+            <input type="time" id="dob-time">
+        </div>
+
+        <button id="calculate-button" class="btn btn-primary"
+                data-i18n="button_calculate">Tính</button>
+
+        <div id="result"></div>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
