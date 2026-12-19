@@ -1,94 +1,294 @@
+@import url('https://unpkg.com/@exis9/jdecked-twemoji@17.0.3/twemoji.min.css');
+
+:root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-elev-2: #1c2230;
+    --bg-input: #010409;
+    --border: #30363d;
+    --border-strong: #3d444d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --text-soft: #c9d1d9;
+    --accent: #238636;
+    --accent-hover: #2ea043;
+    --accent-glow: rgba(46, 160, 67, 0.35);
+    --link: #58a6ff;
+    --radius: 8px;
+    --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 0;
-    text-align: center;
-    background-color: #0d1117;
-    color: #c9d1d9;
+    min-height: 100vh;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, "Jdecked Twemoji", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(46, 160, 67, 0.10), transparent 60%),
+        radial-gradient(900px 500px at 100% 100%, rgba(88, 166, 255, 0.08), transparent 60%),
+        var(--bg);
+    display: grid;
+    place-items: center;
+    padding: 64px 20px 24px;
+}
+
+/* ---------- CARD ---------- */
+.container {
+    width: min(520px, 100%);
+    padding: 28px 24px 24px;
+    background: linear-gradient(180deg, var(--bg-elev) 0%, #12171e 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.03) inset,
+        0 20px 50px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 h1 {
-    font-size: 2rem;
-    margin: 20px 0;
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    text-align: center;
     color: #f0f6fc;
+    position: relative;
+    padding-bottom: 14px;
+    line-height: 1.35;
 }
 
-p {
-    font-size: 1rem;
-    margin: 10px 0;
-    color: #c9d1d9;
+h1::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
 }
 
-input, button {
-    margin: 10px 0;
-    padding: 10px;
-    font-size: 1rem;
-    width: 90%;
-    max-width: 400px;
-    border-radius: 5px;
-    box-sizing: border-box;
+/* ---------- FORM ---------- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-input {
-    border: 1px solid #30363d;
-    background-color: #0d1117;
-    color: #c9d1d9;
+.form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    letter-spacing: .2px;
+}
+
+input[type="date"],
+input[type="time"] {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--bg-input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 14px;
     color-scheme: dark;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    transition: border-color .15s, box-shadow .15s, background .15s;
 }
 
-input:focus {
+input[type="date"]:hover,
+input[type="time"]:hover {
+    border-color: var(--border-strong);
+}
+
+input[type="date"]:focus,
+input[type="time"]:focus {
     outline: none;
-    border-color: #58a6ff;
-    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3);
+    border-color: var(--accent-hover);
+    background: #000;
+    box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
-button {
-    background-color: #238636;
-    color: white;
-    border: none;
+/* ---------- BUTTON ---------- */
+.btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
     cursor: pointer;
-    transition: background-color 0.3s, box-shadow 0.3s;
+    transition: background .15s, border-color .15s, transform .05s, box-shadow .15s;
+    white-space: nowrap;
 }
 
-button:hover {
-    background-color: #2ea043;
-    box-shadow: 0 0 20px rgba(35, 134, 54, 0.3);
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    letter-spacing: .2px;
+    margin-top: 4px;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ---------- RESULT PANEL ---------- */
+#result:empty {
+    display: none;
 }
 
 #result {
-    margin-top: 20px;
-    padding: 10px;
-    background-color: #161b22;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
-    border-radius: 8px;
-    max-width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: left;
-    color: #c9d1d9;
+    margin-top: 4px;
+    padding: 18px 16px;
+    background: rgba(1, 4, 9, 0.5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    position: relative;
+    animation: fadeIn .3s ease-out;
 }
 
-.output {
-    margin: 10px 0;
-    font-weight: bold;
-    font-size: 1rem;
-    color: #f0f6fc;
+#result::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+    border-radius: 3px;
 }
 
-/* Responsive cho màn hình nhỏ */
-@media (max-width: 768px) {
-    h1 {
-        font-size: 1.5rem;
-    }
-    p {
-        font-size: 0.9rem;
-    }
-    input, button {
-        font-size: 0.9rem;
-        padding: 8px;
-    }
-    .output {
-        font-size: 0.9rem;
-    }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- AGE SUMMARY (dòng tuổi chính) ---------- */
+.age-summary {
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #a5d6ff;
+    text-align: center;
+    padding: 4px 8px 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+    letter-spacing: .2px;
+}
+
+/* ---------- STATS (các dòng quy đổi) ---------- */
+.stats {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-soft);
+    padding: 7px 8px;
+    border-bottom: 1px dashed rgba(48, 54, 61, 0.55);
+}
+
+.stat:last-child {
+    border-bottom: none;
+}
+
+/* Số (phần cuối sau dấu ":") sáng hơn để dễ đọc */
+.stat::after {
+    content: "";
+}
+
+/* ---------- TOP BAR (fixed) ---------- */
+.lang-selector {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(22, 27, 34, 0.92);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.lang-selector label {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: 0;
+    font-weight: 400;
+}
+
+.lang-selector select {
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    color-scheme: dark;
+    transition: border-color .15s;
+}
+
+.lang-selector select:focus {
+    outline: none;
+    border-color: var(--accent-hover);
+}
+
+.home-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(22, 27, 34, 0.92);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+.home-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent-hover);
+    color: #fff;
+}
+
+.home-btn span[aria-hidden] { font-size: 15px; line-height: 1; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 520px) {
+    body { padding: 56px 14px 18px; }
+    .container { padding: 22px 18px 18px; border-radius: 12px; }
+    h1 { font-size: 17px; }
+    .lang-selector label { display: none; }
+    #result { padding: 14px 12px; }
+    .age-summary { font-size: 14px; }
+    .stat { font-size: 12px; }
 }
