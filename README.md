@@ -4,7 +4,7 @@ A simple, interactive web tool that calculates exactly how long you have been al
 
 ## 🚀 Live Demo
 
-Check out the live demo: [https://www.sieu.io.vn/github/how-long-are-you-having-lived/](https://www.sieu.io.vn/github/how-long-are-you-having-lived/)
+Check out the live demo: [https://sieu.io.vn/github/how-long-are-you-having-lived/](https://sieu.io.vn/github/how-long-are-you-having-lived/)
 
 ## ✨ Features
 
@@ -36,7 +36,7 @@ how-long-are-you-having-lived/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/lemasieu/how-long-are-you-having-lived.git
+   git clone https://github.com/sieule/how-long-are-you-having-lived.git
    ```
 2. **Navigate to the project folder**   
    ```bash
